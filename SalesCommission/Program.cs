@@ -70,7 +70,16 @@ if (isValid)
 
     // Return Rate
 
-    decimal returnRate = (returnedProducts / grossSales) * 100m;
+    decimal returnRate;
+
+    if (grossSales == 0)
+    {
+        returnRate = 0;
+    }
+    else
+    {
+        returnRate = (returnedProducts / grossSales) * 100m;
+    }
 
     // Commission Deduction
 
