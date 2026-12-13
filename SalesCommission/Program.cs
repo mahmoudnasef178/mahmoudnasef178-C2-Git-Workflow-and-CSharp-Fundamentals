@@ -1,5 +1,6 @@
 ﻿
-// Employee Data
+// ---------------Employee Data-------------------
+
 string employeeName = "Mona Adel";
 decimal basicSalary = 8000m;
 decimal grossSales = 210000m;
@@ -7,13 +8,44 @@ decimal returnedProducts = 6000m;
 decimal monthlyTarget = 120000m;
 
 
+// ----------------Validation---------------------
 
-//Validation
+bool isValid = true;
+string errorMessage = "";
 
+if (basicSalary < 0)
+{
+    isValid = false;
+    errorMessage = "Error: Basic salary cannot be negative.";
+}
+else if (grossSales < 0)
+{
+    isValid = false;
+    errorMessage = "Error: Gross sales cannot be negative.";
+}
+else if (returnedProducts < 0)
+{
+    isValid = false;
+    errorMessage = "Error: Returned products value cannot be negative.";
+}
+else if (returnedProducts > grossSales)
+{
+    isValid = false;
+    errorMessage = "Error: Returned products value cannot exceed gross sales.";
+}
 
-// Calculations
+// ----------------------Calculations----------------------------
+
 decimal netSales = grossSales - returnedProducts;
 
-// Report
-Console.WriteLine($"Employee Name: {employeeName}");
-Console.WriteLine($"Net Sales: {netSales}");
+// ---------------------Report------------------------------
+
+if (isValid == true)
+{
+    Console.WriteLine($"Employee Name: {employeeName}");
+    Console.WriteLine($"Net Sales: {netSales}");
+}
+else
+{
+    Console.WriteLine(errorMessage);
+}
