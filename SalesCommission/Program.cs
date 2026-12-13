@@ -39,16 +39,42 @@ else if (monthlyTarget <= 0)
     errorMessage = "Error: Monthly target must be greater than zero.";
 }
 
-// ----------------------Calculations----------------------------
+// ----------------Calculations---------------------
 
-decimal netSales = grossSales - returnedProducts;
-
-// ---------------------Report------------------------------
-
-if (isValid == true)
+if (isValid)
 {
+    decimal netSales = grossSales - returnedProducts;
+
+    decimal targetAchievement = (netSales / monthlyTarget) * 100m;
+
+    decimal commissionRate;
+
+    if (targetAchievement < 50)
+    {
+        commissionRate = 0m;
+    }
+    else if (targetAchievement < 100)
+    {
+        commissionRate = 0.02m;
+    }
+    else if (targetAchievement < 150)
+    {
+        commissionRate = 0.05m;
+    }
+    else
+    {
+        commissionRate = 0.08m;
+    }
+
+    decimal originalCommission = netSales * commissionRate;
+
+
+    // ----------------Report---------------------
+
     Console.WriteLine($"Employee Name: {employeeName}");
     Console.WriteLine($"Net Sales: {netSales}");
+    Console.WriteLine($"Target Achievement: {targetAchievement}%");
+    Console.WriteLine($"Original Commission: {originalCommission}");
 }
 else
 {
