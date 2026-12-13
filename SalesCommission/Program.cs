@@ -12,7 +12,10 @@ decimal monthlyTarget = 120000m;
 
 
 // Calculations
+
 decimal netSales = grossSales - returnedProducts;
+
+decimal targetAchievement = (netSales / monthlyTarget) * 100m;
 
 // Report
 Console.WriteLine($"Employee Name: {employeeName}");
